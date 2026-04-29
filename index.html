@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasmático | Ectonurita - Ben 10</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=Orbitron:wght@400;500;600;700;800;900&family=Special+Elite&display=swap');
+
+        :root {
+            --roxo-escuro: #0a0010;
+            --roxo-medio: #1a0030;
+            --roxo-neon: #9b30ff;
+            --roxo-claro: #c580ff;
+            --verde-fantasma: #39ff14;
+            --verde-escuro: #002200;
+            --preto-ecto: #020005;
+            --branco-ossos: #e8e0d0;
+            --sangue: #8b0000;
+            --laranja-olho: #ff6600;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', 'Special Elite', sans-serif;
+            background: var(--preto-ecto);
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: crosshair;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.8s;
+        }
+
+        #fogCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .horror-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.7) 100%);
+            opacity: 0.85;
+        }
+
+        .universe {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            animation: creepySlideDown 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes creepySlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-80px) rotateX(20deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .omnitrix-icon {
+            width: 65px;
+            height: 65px;
+            position: relative;
+            filter: drop-shadow(0 0 20px rgba(155, 48, 255, 0.7));
+            animation: omnitrixFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes omnitrixFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .logo-text {
+            text-align: center;
+        }
+
+        .logo-text h1 {
+            font-family: 'Creepster', 'Nosifer', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 400;
+            background: linear-gradient(180deg, #ffffff 0%, #e0c0ff 20%, #9b30ff 50%, #2a0040 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 5px;
+            filter: drop-shadow(0 0 25px rgba(155, 48, 255, 0.6));
+            line-height: 1.1;
+        }
+
+        .logo-text .species {
+            font-size: 0.7rem;
+            letter-spacing: 6px;
+            color: var(--roxo-neon);
+            opacity: 0.7;
+            display: block;
+            margin-top: 4px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* ======= FIGURA DO FANTASMÁTICO (MELHORADA) ======= */
+        .ghost-showcase {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0 40px;
+            position: relative;
+            min-height: 450px;
+            animation: materialize 2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes materialize {
+            from {
+                opacity: 0;
+                transform: scale(0.3) rotateY(180deg);
+                filter: blur(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .ghost-figure {
+            position: relative;
+            width: 260px;
+            height: 420px;
+            cursor: pointer;
+            transition: transform 0.3s, filter 0.5s;
+            animation: ghostFloat 3.5s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        .ghost-figure:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 70px rgba(155, 48, 255, 0.9));
+        }
+
+        .ghost-figure:active {
+            transform: scale(0.9);
+        }
+
+        @keyframes ghostFloat {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            15% {
+                transform: translateY(-15px) rotate(-2deg);
+            }
+            30% {
+                transform: translateY(-8px) rotate(1deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(-1deg);
+            }
+            70% {
+                transform: translateY(-5px) rotate(2deg);
+            }
+            85% {
+                transform: translateY(-12px) rotate(-1deg);
+            }
+        }
+
+        .ghost-aura {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 460px;
+            border-radius: 50%;
+            border: 2px solid rgba(155, 48, 255, 0.2);
+            animation: auraSpin 6s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .ghost-aura:nth-child(2) {
+            width: 340px;
+            height: 500px;
+            animation-duration: 9s;
+            animation-direction: reverse;
+            border-color: rgba(57, 255, 20, 0.1);
+            border-style: dashed;
+        }
+
+        .ghost-aura:nth-child(3) {
+            width: 370px;
+            height: 540px;
+            animation-duration: 13s;
+            border-color: rgba(255, 102, 0, 0.08);
+            border-style: dotted;
+        }
+
+        @keyframes auraSpin {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        .ecto-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            animation: ectoFloat 4s ease-in-out infinite;
+            font-size: 1.2rem;
+        }
+
+        @keyframes ectoFloat {
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: translate(0, 0) scale(0.5);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translate(var(--dx), var(--dy)) scale(1.2);
+            }
+        }
+
+        .ghost-figure svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 30px rgba(155, 48, 255, 0.5));
+        }
+
+        /* ======= FICHA DO ALIEN ======= */
+        .stats-card {
+            background: linear-gradient(145deg, rgba(20, 0, 40, 0.9) 0%, rgba(10, 0, 20, 0.95) 100%);
+            border: 2px solid rgba(155, 48, 255, 0.3);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(15px);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            animation: slideUp 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(155, 48, 255, 0.05);
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .stat-item:hover {
+            background: rgba(155, 48, 255, 0.15);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(155, 48, 255, 0.2);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            color: var(--roxo-claro);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .abilities-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            animation: slideUp 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.5s both;
+        }
+
+        .ability-card {
+            background: linear-gradient(145deg, rgba(20, 0, 40, 0.8) 0%, rgba(10, 0, 20, 0.9) 100%);
+            border: 1px solid rgba(155, 48, 255, 0.2);
+            border-radius: 20px;
+            padding: 22px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ability-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(155, 48, 255, 0.25) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+        }
+
+        .ability-card:hover::before {
+            opacity: 1;
+        }
+        .ability-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--roxo-neon);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 35px rgba(155, 48, 255, 0.3);
+        }
+        .ability-card:active {
+            transform: scale(0.93);
+        }
+
+        .ability-card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .ability-icon {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 8px;
+            animation: ghostPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes ghostPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .ability-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .ability-desc {
+            font-size: 0.55rem;
+            color: var(--roxo-claro);
+            letter-spacing: 1px;
+            margin-top: 4px;
+            opacity: 0.8;
+        }
+
+        .fear-meter {
+            background: linear-gradient(145deg, rgba(20, 0, 40, 0.9) 0%, rgba(5, 0, 15, 0.95) 100%);
+            border: 2px solid rgba(155, 48, 255, 0.35);
+            border-radius: 28px;
+            padding: 30px 25px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(20px);
+            animation: slideUp 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.7s both;
+        }
+
+        .meter-title {
+            text-align: center;
+            color: #fff;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            font-family: 'Creepster', cursive;
+        }
+
+        .fear-bar-container {
+            position: relative;
+            height: 24px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 1px solid rgba(155, 48, 255, 0.3);
+        }
+
+        .fear-bar-fill {
+            height: 100%;
+            border-radius: 12px;
+            transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            background: linear-gradient(90deg, #2a0040, #9b30ff, #ff4444);
+            box-shadow: 0 0 30px rgba(155, 48, 255, 0.5);
+            position: relative;
+        }
+
+        .fear-bar-fill::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 30px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            animation: fearGlow 1s ease-in-out infinite;
+        }
+
+        @keyframes fearGlow {
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .fear-label {
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            font-weight: 600;
+            transition: color 0.4s;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-scare {
+            background: transparent;
+            border: 2px solid var(--roxo-neon);
+            color: var(--roxo-neon);
+        }
+        .btn-scare:hover {
+            background: rgba(155, 48, 255, 0.15);
+            box-shadow: 0 0 30px rgba(155, 48, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+        }
+        .btn-reset:hover {
+            border-color: #fff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-possess {
+            background: transparent;
+            border: 2px solid var(--laranja-olho);
+            color: var(--laranja-olho);
+        }
+        .btn-possess:hover {
+            background: rgba(255, 102, 0, 0.15);
+            box-shadow: 0 0 30px rgba(255, 102, 0, 0.4);
+        }
+        .btn-possess:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .lore-box {
+            background: linear-gradient(145deg, rgba(20, 0, 40, 0.85) 0%, rgba(5, 0, 15, 0.9) 100%);
+            border: 1px solid rgba(155, 48, 255, 0.25);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 30px;
+            animation: slideUp 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.9s both;
+        }
+
+        .lore-title {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--laranja-olho);
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-align: center;
+            font-family: 'Creepster', cursive;
+        }
+
+        .lore-quote {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            line-height: 1.7;
+            padding: 12px;
+            border-left: 3px solid var(--roxo-neon);
+            border-right: 3px solid var(--roxo-neon);
+            margin: 10px 0;
+            font-family: 'Special Elite', monospace;
+        }
+
+        .lore-warning {
+            color: var(--sangue);
+            font-size: 0.6rem;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-top: 8px;
+            font-weight: 700;
+        }
+
+        .toast {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(5, 0, 15, 0.95);
+            border: 2px solid var(--roxo-neon);
+            border-radius: 50px;
+            padding: 15px 32px;
+            color: #fff;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            box-shadow: 0 0 50px rgba(155, 48, 255, 0.4);
+            backdrop-filter: blur(15px);
+            font-family: 'Orbitron', sans-serif;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(5px);
+        }
+
+        .cursor-ecto {
+            position: fixed;
+            pointer-events: none;
+            z-index: 998;
+            border-radius: 50%;
+            animation: ectoPop 0.8s ease-out forwards;
+            font-size: 0.9rem;
+        }
+
+        @keyframes ectoPop {
+            0% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(2.5) translateY(-30px);
+            }
+        }
+
+        .jumpscare-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(155, 48, 255, 0.3);
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.1s;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.5rem;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            animation: fadeIn 2s ease-out 1s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .ghost-figure {
+                width: 170px;
+                height: 280px;
+            }
+            .ghost-showcase {
+                min-height: 300px;
+            }
+            .abilities-section {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .ability-card {
+                padding: 15px 8px;
+            }
+            .ability-icon {
+                font-size: 2rem;
+            }
+            .ability-name {
+                font-size: 0.6rem;
+            }
+            .stats-card {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .stat-item {
+                padding: 8px;
+            }
+            .btn {
+                font-size: 0.6rem;
+                padding: 10px 16px;
+            }
+            .logo-text h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fogCanvas"></canvas>
+    <div class="horror-overlay"></div>
+    <div class="jumpscare-flash" id="jumpscareFlash"></div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="universe">
+
+        <div class="header">
+            <div class="omnitrix-icon">
+                <svg viewBox="0 0 65 65">
+                    <defs>
+                        <filter id="omniGlow">
+                            <feGaussianBlur stdDeviation="2.5"/>
+                        </filter>
+                    </defs>
+                    <circle cx="32" cy="32" r="30" fill="none" stroke="#9b30ff" stroke-width="3" filter="url(#omniGlow)"/>
+                    <circle cx="32" cy="32" r="22" fill="none" stroke="#9b30ff" stroke-width="1.5" opacity="0.5"/>
+                    <circle cx="32" cy="32" r="9" fill="#9b30ff" opacity="0.9">
+                        <animate attributeName="r" values="8;11;8" dur="2s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <line x1="32" y1="2" x2="32" y2="10" stroke="#9b30ff" stroke-width="2"/>
+                    <line x1="32" y1="54" x2="32" y2="63" stroke="#9b30ff" stroke-width="2"/>
+                    <line x1="2" y1="32" x2="10" y2="32" stroke="#9b30ff" stroke-width="2"/>
+                    <line x1="54" y1="32" x2="63" y2="32" stroke="#9b30ff" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <h1>FANTASMÁTICO</h1>
+                <span class="species">ECTONURITA · ZS'SKAYR</span>
+            </div>
+        </div>
+
+        <!-- ===== FIGURA DO FANTASMÁTICO (COMPLETAMENTE REFEITA) ===== -->
+        <div class="ghost-showcase" id="ghostShowcase">
+            <div class="ghost-aura"></div>
+            <div class="ghost-aura"></div>
+            <div class="ghost-aura"></div>
+
+            <span class="ecto-particle" style="top:15%;left:30%;--dx:25px;--dy:-30px;animation-delay:0s;">💜</span>
+            <span class="ecto-particle" style="top:55%;right:25%;--dx:-20px;--dy:20px;animation-delay:1.2s;">👻</span>
+            <span class="ecto-particle" style="bottom:10%;left:35%;--dx:15px;--dy:-25px;animation-delay:2.5s;">🟣</span>
+            <span class="ecto-particle" style="top:30%;right:20%;--dx:-30px;--dy:-15px;animation-delay:0.8s;">☠️</span>
+
+            <div class="ghost-figure" id="ghostFigure" title="Clique para interagir com o Fantasmático">
+                <svg viewBox="0 0 260 440" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Gradientes -->
+                        <radialGradient id="bodyMain" cx="50%" cy="35%">
+                            <stop offset="0%" stop-color="#2a1050"/>
+                            <stop offset="40%" stop-color="#1a0830"/>
+                            <stop offset="100%" stop-color="#0a0018"/>
+                        </radialGradient>
+
+                        <radialGradient id="headGrad" cx="50%" cy="30%">
+                            <stop offset="0%" stop-color="#3a1860"/>
+                            <stop offset="100%" stop-color="#1a0830"/>
+                        </radialGradient>
+
+                        <radialGradient id="eyeGlow" cx="50%" cy="50%">
+                            <stop offset="0%" stop-color="#ff9933"/>
+                            <stop offset="30%" stop-color="#ff6600"/>
+                            <stop offset="70%" stop-color="#cc3300"/>
+                            <stop offset="100%" stop-color="#330000"/>
+                        </radialGradient>
+
+                        <radialGradient id="eyeInner" cx="50%" cy="40%">
+                            <stop offset="0%" stop-color="#ffcc66"/>
+                            <stop offset="40%" stop-color="#ff6600"/>
+                            <stop offset="100%" stop-color="#991100"/>
+                        </radialGradient>
+
+                        <radialGradient id="omnitrixGrad" cx="50%" cy="50%">
+                            <stop offset="0%" stop-color="#6a20cc"/>
+                            <stop offset="100%" stop-color="#2a0050"/>
+                        </radialGradient>
+
+                        <linearGradient id="tentacleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#1a0830"/>
+                            <stop offset="100%" stop-color="#0a0018"/>
+                        </linearGradient>
+
+                        <!-- Filtros -->
+                        <filter id="bodyGlow">
+                            <feGaussianBlur stdDeviation="5" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+
+                        <filter id="eyeFilter">
+                            <feGaussianBlur stdDeviation="3" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+
+                        <filter id="strongGlow">
+                            <feGaussianBlur stdDeviation="8"/>
+                        </filter>
+                    </defs>
+
+                    <!-- ===== AURA INFERIOR (SOMBRA) ===== -->
+                    <ellipse cx="130" cy="410" rx="90" ry="20" fill="rgba(155,48,255,0.15)" filter="url(#strongGlow)">
+                        <animate attributeName="rx" values="90;100;90" dur="3s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.15;0.25;0.15" dur="3s" repeatCount="indefinite"/>
+                    </ellipse>
+
+                    <!-- ===== TENTÁCULOS INFERIORES (CAUDA FANTASMA) ===== -->
+                    <!-- Tentáculo central -->
+                    <path d="M 105 340 Q 100 380 95 410 Q 100 420 110 415 Q 115 390 120 350 Z" 
+                          fill="url(#tentacleGrad)" stroke="#9b30ff" stroke-width="1.2" opacity="0.8">
+                        <animate attributeName="d" 
+                                 values="M 105 340 Q 100 380 95 410 Q 100 420 110 415 Q 115 390 120 350 Z;
+                                         M 105 340 Q 108 385 100 415 Q 105 425 115 418 Q 112 390 120 350 Z;
+                                         M 105 340 Q 100 380 95 410 Q 100 420 110 415 Q 115 390 120 350 Z" 
+                                 dur="3s" repeatCount="indefinite"/>
+                    </path>
+
+                    <!-- Tentáculo esquerdo -->
+                    <path d="M 85 330 Q 70 370 60 405 Q 68 415 78 410 Q 82 380 90 345 Z" 
+                          fill="url(#tentacleGrad)" stroke="#9b30ff" stroke-width="1" opacity="0.7">
+                        <animate attributeName="d"
+                                 values="M 85 330 Q 70 370 60 405 Q 68 415 78 410 Q 82 380 90 345 Z;
+                                         M 85 330 Q 75 375 62 410 Q 70 420 80 412 Q 85 385 90 345 Z;
+                                         M 85 330 Q 70 370 60 405 Q 68 415 78 410 Q 82 380 90 345 Z"
+                                 dur="3.5s" repeatCount="indefinite"/>
+                    </path>
+
+                    <!-- Tentáculo direito -->
+                    <path d="M 155 330 Q 170 370 180 405 Q 172 415 162 410 Q 158 380 150 345 Z" 
+                          fill="url(#tentacleGrad)" stroke="#9b30ff" stroke-width="1" opacity="0.7">
+                        <animate attributeName="d"
+                                 values="M 155 330 Q 170 370 180 405 Q 172 415 162 410 Q 158 380 150 345 Z;
+                                         M 155 330 Q 165 375 178 410 Q 170 420 160 412 Q 155 385 150 345 Z;
+                                         M 155 330 Q 170 370 180 405 Q 172 415 162 410 Q 158 380 150 345 Z"
+                                 dur="3.5s" repeatCount="indefinite" begin="0.3s"/>
+                    </path>
+
+                    <!-- ===== CORPO PRINCIPAL ===== -->
+                    <path d="M 70 180 
+                             C 50 150, 45 100, 60 60 
+                             C 75 30, 85 20, 100 10
+                             C 110 5, 120 0, 130 0
+                             C 140 0, 150 5, 160 10
+                             C 175 20, 185 30, 200 60
+                             C 215 100, 210 150, 190 180
+                             C 175 200, 165 210, 160 230
+                             C 155 250, 150 270, 145 290
+                             C 140 310, 135 330, 130 350
+                             C 125 330, 120 310, 115 290
+                             C 110 270, 105 250, 100 230
+                             C 95 210, 85 200, 70 180 Z" 
+                          fill="url(#bodyMain)" stroke="#7b20cc" stroke-width="2.5" filter="url(#bodyGlow)"/>
+
+                    <!-- ===== DETALHES DO CORPO (LINHAS ECTOPLÁSMICAS) ===== -->
+                    <!-- Linha central do peito -->
+                    <line x1="130" y1="110" x2="130" y2="280" stroke="#9b30ff" stroke-width="1.5" opacity="0.3"/>
+                    <line x1="130" y1="130" x2="130" y2="300" stroke="#39ff14" stroke-width="0.8" opacity="0.15"/>
+
+                    <!-- Costelas ectoplásmicas -->
+                    <path d="M 90 160 Q 110 170 130 165" fill="none" stroke="#9b30ff" stroke-width="1.2" opacity="0.4"/>
+                    <path d="M 130 165 Q 150 170 170 160" fill="none" stroke="#9b30ff" stroke-width="1.2" opacity="0.4"/>
+                    <path d="M 85 190 Q 110 200 130 195" fill="none" stroke="#9b30ff" stroke-width="1" opacity="0.3"/>
+                    <path d="M 130 195 Q 150 200 175 190" fill="none" stroke="#9b30ff" stroke-width="1" opacity="0.3"/>
+
+                    <!-- Manchas ectoplásmicas -->
+                    <circle cx="100" cy="170" r="4" fill="#9b30ff" opacity="0.3">
+                        <animate attributeName="opacity" values="0.3;0.08;0.3" dur="3.5s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="155" cy="200" r="3.5" fill="#39ff14" opacity="0.2">
+                        <animate attributeName="opacity" values="0.2;0.04;0.2" dur="4s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="115" cy="250" r="3" fill="#9b30ff" opacity="0.25">
+                        <animate attributeName="opacity" values="0.25;0.05;0.25" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="140" cy="230" r="2.5" fill="#7b20cc" opacity="0.2">
+                        <animate attributeName="opacity" values="0.2;0.03;0.2" dur="3.8s" repeatCount="indefinite"/>
+                    </circle>
+
+                    <!-- ===== CABEÇA ===== -->
+                    <ellipse cx="130" cy="75" rx="48" ry="42" fill="url(#headGrad)" stroke="#7b20cc" stroke-width="2" filter="url(#bodyGlow)"/>
+
+                    <!-- Cranio alongado (topo) -->
+                    <path d="M 100 45 C 110 20, 150 20, 160 45" fill="url(#headGrad)" stroke="#7b20cc" stroke-width="1.5"/>
+
+                    <!-- ===== OLHOS (CARACTERÍSTICA MAIS IMPORTANTE) ===== -->
+                    <!-- Olho esquerdo -->
+                    <ellipse cx="108" cy="78" rx="16" ry="18" fill="url(#eyeGlow)" filter="url(#eyeFilter)">
+                        <animate attributeName="ry" values="18;15;18" dur="3s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <ellipse cx="108" cy="78" rx="12" ry="14" fill="url(#eyeInner)">
+                        <animate attributeName="ry" values="14;11;14" dur="3s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <!-- Pupila esquerda -->
+                    <ellipse cx="108" cy="78" rx="5" ry="7" fill="#1a0000"/>
+                    <!-- Reflexo -->
+                    <circle cx="111" cy="73" r="3.5" fill="white" opacity="0.5"/>
+                    <circle cx="105" cy="82" r="1.5" fill="white" opacity="0.25"/>
+
+                    <!-- Olho direito -->
+                    <ellipse cx="152" cy="78" rx="16" ry="18" fill="url(#eyeGlow)" filter="url(#eyeFilter)">
+                        <animate attributeName="ry" values="18;14;18" dur="3s" repeatCount="indefinite" begin="0.4s"/>
+                    </ellipse>
+                    <ellipse cx="152" cy="78" rx="12" ry="14" fill="url(#eyeInner)">
+                        <animate attributeName="ry" values="14;10;14" dur="3s" repeatCount="indefinite" begin="0.4s"/>
+                    </ellipse>
+                    <!-- Pupila direita -->
+                    <ellipse cx="152" cy="78" rx="5" ry="7" fill="#1a0000"/>
+                    <!-- Reflexo -->
+                    <circle cx="155" cy="73" r="3.5" fill="white" opacity="0.5"/>
+                    <circle cx="149" cy="82" r="1.5" fill="white" opacity="0.25"/>
+
+                    <!-- ===== BOCA FANTASMAGÓRICA ===== -->
+                    <path d="M 110 105 Q 130 130 150 105" fill="none" stroke="#7b20cc" stroke-width="2.5" opacity="0.9">
+                        <animate attributeName="d" 
+                                 values="M 110 105 Q 130 130 150 105;
+                                         M 110 108 Q 130 118 150 108;
+                                         M 110 105 Q 130 130 150 105" 
+                                 dur="4s" repeatCount="indefinite"/>
+                    </path>
+                    <!-- Dentes pontiagudos -->
+                    <polygon points="118,108 121,122 124,108" fill="#e8e0d0" opacity="0.8"/>
+                    <polygon points="128,112 131,126 134,112" fill="#e8e0d0" opacity="0.8"/>
+                    <polygon points="138,108 141,122 144,108" fill="#e8e0d0" opacity="0.8"/>
+
+                    <!-- ===== CHIFRES / ORELHAS PONTIAGUDAS ===== -->
+                    <path d="M 85 55 L 60 30 L 75 22 L 95 50 Z" fill="url(#headGrad)" stroke="#7b20cc" stroke-width="1.5"/>
+                    <path d="M 175 55 L 200 30 L 185 22 L 165 50 Z" fill="url(#headGrad)" stroke="#7b20cc" stroke-width="1.5"/>
+
+                    <!-- ===== GARRAS ===== -->
+                    <!-- Garra esquerda -->
+                    <path d="M 65 160 L 35 185 L 30 175 L 55 152 Z" fill="#1a0830" stroke="#7b20cc" stroke-width="2"/>
+                    <path d="M 60 175 L 28 205 L 24 195 L 50 168 Z" fill="#1a0830" stroke="#7b20cc" stroke-width="1.8"/>
+                    <path d="M 62 192 L 32 225 L 29 215 L 52 185 Z" fill="#1a0830" stroke="#7b20cc" stroke-width="1.5"/>
+
+                    <!-- Garra direita -->
+                    <path d="M 195 160 L 225 185 L 230 175 L 205 152 Z" fill="#1a0830" stroke="#7b20cc" stroke-width="2"/>
+                    <path d="M 200 175 L 232 205 L 236 195 L 210 168 Z" fill="#1a0830" stroke="#7b20cc" stroke-width="1.8"/>
+                    <path d="M 198 192 L 228 225 L 231 215 L 208 185 Z" fill="#1a0830" stroke="#7b20cc" stroke-width="1.5"/>
+
+                    <!-- ===== OMNITRIX NO PEITO ===== -->
+                    <circle cx="130" cy="155" r="16" fill="url(#omnitrixGrad)" stroke="#9b30ff" stroke-width="3" filter="url(#bodyGlow)"/>
+                    <circle cx="130" cy="155" r="10" fill="none" stroke="#39ff14" stroke-width="1" opacity="0.5"/>
+                    <circle cx="130" cy="155" r="7" fill="#9b30ff" opacity="0.9">
+                        <animate attributeName="r" values="6;9;6" dur="2.2s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.2s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ===== FICHA DO ALIEN ===== -->
+        <div class="stats-card">
+            <div class="stat-item">
+                <span class="stat-icon">🪐</span>
+                <span class="stat-label">Espécie</span>
+                <span class="stat-value">Ectonurita</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🖤</span>
+                <span class="stat-label">Planeta Natal</span>
+                <span class="stat-value">Anur Phaetos</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">💀</span>
+                <span class="stat-label">DNA Fonte</span>
+                <span class="stat-value">Zs'Skayr</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">⚠️</span>
+                <span class="stat-label">Nível de Perigo</span>
+                <span class="stat-value" style="color:#ff4444;">EXTREMO</span>
+            </div>
+        </div>
+
+        <!-- ===== HABILIDADES ===== -->
+        <div class="abilities-section">
+            <div class="ability-card" onclick="useAbility('intangibilidade')">
+                <span class="ability-icon">👻</span>
+                <span class="ability-name">Intangibilidade</span>
+                <span class="ability-desc">Atravessar matéria sólida</span>
+            </div>
+            <div class="ability-card" onclick="useAbility('invisibilidade')">
+                <span class="ability-icon">🫥</span>
+                <span class="ability-name">Invisibilidade</span>
+                <span class="ability-desc">Desaparecer nas sombras</span>
+            </div>
+            <div class="ability-card" onclick="useAbility('voo')">
+                <span class="ability-icon">🦇</span>
+                <span class="ability-name">Voo Espectral</span>
+                <span class="ability-desc">Flutuar e voar</span>
+            </div>
+            <div class="ability-card" onclick="useAbility('possessao')">
+                <span class="ability-icon">🧟</span>
+                <span class="ability-name">Possessão</span>
+                <span class="ability-desc">Controlar corpos alheios</span>
+            </div>
+            <div class="ability-card" onclick="useAbility('garras')">
+                <span class="ability-icon">🗡️</span>
+                <span class="ability-name">Garras Afiadas</span>
+                <span class="ability-desc">Rasgar qualquer superfície</span>
+            </div>
+            <div class="ability-card" onclick="useAbility('raio')">
+                <span class="ability-icon">⚡</span>
+                <span class="ability-name">Raio Espectral</span>
+                <span class="ability-desc">Disparar energia ectoplásmica</span>
+            </div>
+        </div>
+
+        <!-- ===== MEDIDOR DE MEDO ===== -->
+        <div class="fear-meter">
+            <div class="meter-title">
+                <span class="skull">💀</span> MEDIDOR DE MEDO <span class="skull">💀</span>
+            </div>
+            <div class="fear-bar-container">
+                <div class="fear-bar-fill" id="fearBar" style="width: 0%;"></div>
+            </div>
+            <div class="fear-label" id="fearLabel" style="color: #9b30ff;">😐 INICIANDO...</div>
+            <div class="btn-group">
+                <button class="btn btn-scare" onclick="increaseFear(10)">👻 ASSUSTAR (+10)</button>
+                <button class="btn btn-scare" onclick="increaseFear(25)">💀 ATERRORIZAR (+25)</button>
+                <button class="btn btn-reset" onclick="resetFear()">🕯️ ACALMAR</button>
+                <button class="btn btn-possess" id="btnPossess" disabled onclick="possessMode()">🧟 POSSESSÃO</button>
+            </div>
+        </div>
+
+        <!-- ===== REFERÊNCIA AO EPISÓDIO ===== -->
+        <div class="lore-box">
+            <div class="lore-title">📺 REFERÊNCIA: BEN 10 CLÁSSICO</div>
+            <div class="lore-quote">
+                "Fantasmático é um dos aliens mais perigosos do Omnitrix.<br>
+                <strong style="color:#9b30ff;">Seu DNA veio de Zs'Skayr</strong>, o Lorde Supremo dos Ectonuritas.<br>
+                Em <em>'O Retorno de Fantasmático'</em>, ele escapa do Omnitrix<br>
+                e se torna uma das maiores ameaças que Ben já enfrentou."
+            </div>
+            <div class="lore-warning">
+                ⚠️ Episódio: "Ghostfreaked Out" (T2E11) · "The Return" (T3)
+            </div>
+        </div>
+
+        <div class="footer">
+            👻 SITE FICTÍCIO · FANTASMÁTICO, BEN 10, OMNITRIX SÃO MARCAS REGISTRADAS DA CARTOON NETWORK / WARNER BROS. DISCOVERY<br>
+            ESTE SITE NÃO TEM FINS COMERCIAIS · PROJETO EDUCACIONAL
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================
+        // CANVAS: NÉVOA E EFEITOS FANTASMAGÓRICOS
+        // ============================================
+        const canvas = document.getElementById('fogCanvas');
+        const ctx = canvas.getContext('2d');
+        let w, h;
+        let fogParticles = [];
+        const FOG_COUNT = 80;
+
+        function resizeCanvas() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initFog();
+        });
+
+        function initFog() {
+            fogParticles = [];
+            for (let i = 0; i < FOG_COUNT; i++) {
+                fogParticles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    radius: Math.random() * 80 + 20,
+                    alpha: Math.random() * 0.04 + 0.01,
+                    speedX: (Math.random() - 0.5) * 0.3,
+                    speedY: (Math.random() - 0.5) * 0.2 - 0.1,
+                    pulse: Math.random() * 0.02,
+                });
+            }
+        }
+
+        function drawFog() {
+            ctx.clearRect(0, 0, w, h);
+
+            const vignette = ctx.createRadialGradient(w / 2, h / 2, w * 0.4, w / 2, h / 2, w * 0.8);
+            vignette.addColorStop(0, 'rgba(0,0,0,0)');
+            vignette.addColorStop(1, 'rgba(0,0,0,0.6)');
+            ctx.fillStyle = vignette;
+            ctx.fillRect(0, 0, w, h);
+
+            fogParticles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if (p.x < -100) p.x = w + 100;
+                if (p.x > w + 100) p.x = -100;
+                if (p.y < -100) p.y = h + 100;
+                if (p.y > h + 100) p.y = -100;
+
+                p.alpha += p.pulse;
+                if (p.alpha > 0.06 || p.alpha < 0.005) p.pulse *= -1;
+
+                const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+                grad.addColorStop(0, `rgba(155,48,255,${p.alpha})`);
+                grad.addColorStop(0.6, `rgba(57,255,20,${p.alpha*0.3})`);
+                grad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            requestAnimationFrame(drawFog);
+        }
+
+        resizeCanvas();
+        initFog();
+        drawFog();
+
+        // ============================================
+        // SISTEMA DE MEDO
+        // ============================================
+        let fearLevel = 0;
+        const MAX_FEAR = 100;
+        const POSSESS_THRESHOLD = 80;
+
+        function increaseFear(amount) {
+            fearLevel = Math.min(fearLevel + amount, MAX_FEAR);
+            updateFearUI();
+            if (amount >= 20) {
+                triggerFlash();
+            }
+        }
+
+        function resetFear() {
+            fearLevel = 0;
+            updateFearUI();
+            showToast('🕯️ A CALMA RETORNOU... POR ENQUANTO.');
+        }
+
+        function updateFearUI() {
+            const bar = document.getElementById('fearBar');
+            const label = document.getElementById('fearLabel');
+            const btnPossess = document.getElementById('btnPossess');
+            const ghostFig = document.getElementById('ghostFigure');
+            const body = document.body;
+
+            bar.style.width = fearLevel + '%';
+
+            if (fearLevel >= 90) {
+                label.style.color = '#ff0000';
+                label.textContent = '💀 MEDO ABSOLUTO! ELE ESTÁ SOLTO! 💀';
+                ghostFig.style.filter = 'drop-shadow(0 0 80px rgba(255,0,0,0.9))';
+                body.style.background = '#050000';
+                btnPossess.disabled = false;
+                btnPossess.style.borderColor = '#ff0000';
+                btnPossess.style.color = '#ff0000';
+                btnPossess.style.boxShadow = '0 0 40px rgba(255,0,0,0.6)';
+            } else if (fearLevel >= POSSESS_THRESHOLD) {
+                label.style.color = '#ff6600';
+                label.textContent = '🧟 POSSESSÃO DISPONÍVEL! CONTROLE TOTAL!';
+                ghostFig.style.filter = 'drop-shadow(0 0 60px rgba(255,102,0,0.7))';
+                body.style.background = '#020005';
+                btnPossess.disabled = false;
+                btnPossess.style.borderColor = '#ff6600';
+                btnPossess.style.color = '#ff6600';
+                btnPossess.style.boxShadow = '0 0 35px rgba(255,102,0,0.5)';
+            } else if (fearLevel >= 50) {
+                label.style.color = '#9b30ff';
+                label.textContent = '😨 MEDO CRESCENTE... ELE SE FORTALECE...';
+                ghostFig.style.filter = 'drop-shadow(0 0 40px rgba(155,48,255,0.6))';
+                body.style.background = '';
+                btnPossess.disabled = true;
+                btnPossess.style.borderColor = 'rgba(255,255,255,0.2)';
+                btnPossess.style.color = 'rgba(255,255,255,0.35)';
+                btnPossess.style.boxShadow = 'none';
+            } else if (fearLevel >= 20) {
+                label.style.color = '#c580ff';
+                label.textContent = '👀 ALGO ESTÁ SE MOVENDO NAS SOMBRAS...';
+                ghostFig.style.filter = 'drop-shadow(0 0 25px rgba(155,48,255,0.4))';
+                body.style.background = '';
+                btnPossess.disabled = true;
+            } else {
+                label.style.color = '#9b30ff';
+                label.textContent = '😐 INICIANDO...';
+                ghostFig.style.filter = 'drop-shadow(0 0 15px rgba(155,48,255,0.3))';
+                body.style.background = '';
+                btnPossess.disabled = true;
+                btnPossess.style.borderColor = 'rgba(255,255,255,0.2)';
+                btnPossess.style.color = 'rgba(255,255,255,0.35)';
+                btnPossess.style.boxShadow = 'none';
+            }
+        }
+
+        function possessMode() {
+            if (fearLevel < POSSESS_THRESHOLD) return;
+            const victims = [
+                '🧟 BEN TENNYSON FOI POSSESSADO!',
+                '🧟 GWEN FOI POSSESSADA!',
+                '🧟 KEVIN FOI POSSESSADO!',
+                '🧟 VILGAX FOI POSSESSADO!',
+                '🧟 ZS\'SKAYR ASSUME O CONTROLE TOTAL!',
+            ];
+            showToast(victims[Math.floor(Math.random() * victims.length)]);
+
+            const body = document.body;
+            body.style.transition = 'background 0.5s';
+            body.style.background = '#1a0000';
+            setTimeout(() => { body.style.background = ''; }, 800);
+
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    spawnEcto(
+                        window.innerWidth / 2 + (Math.random() - 0.5) * 400,
+                        window.innerHeight / 2 + (Math.random() - 0.5) * 400,
+                        14
+                    );
+                }, i * 25);
+            }
+            triggerFlash();
+        }
+
+        function useAbility(ability) {
+            const messages = {
+                intangibilidade: '👻 ATRAVESSANDO PAREDES... NADA PODE SEGURÁ-LO!',
+                invisibilidade: '🫥 DESAPARECENDO NAS SOMBRAS... INVISÍVEL!',
+                voo: '🦇 FLUTUANDO COMO UM ESPECTRO!',
+                possessao: fearLevel >= POSSESS_THRESHOLD ?
+                    '🧟 POSSESSÃO ATIVADA! CONTROLE TOTAL DO ALVO!' :
+                    '🔒 MEDO INSUFICIENTE! AUMENTE O MEDO PARA POSSESSÃO!',
+                garras: '🗡️ GARRAS ECTOPLÁSMICAS AFIADAS COMO LÂMINAS!',
+                raio: '⚡ DISPARANDO RAIO ESPECTRAL! ENERGIA FANTASMAGÓRICA!',
+            };
+            showToast(messages[ability] || '👻 HABILIDADE ATIVADA!');
+            if (ability === 'possessao' && fearLevel >= POSSESS_THRESHOLD) {
+                possessMode();
+            }
+        }
+
+        function triggerFlash() {
+            const flash = document.getElementById('jumpscareFlash');
+            flash.style.opacity = '1';
+            setTimeout(() => { flash.style.opacity = '0'; }, 120);
+
+            const ghostShowcase = document.getElementById('ghostShowcase');
+            const eyes = document.createElement('div');
+            eyes.style.cssText = `
+                        position: absolute;
+                        top: ${Math.random()*60+15}%;
+                        left: ${Math.random()*50+20}%;
+                        font-size: 2.5rem;
+                        pointer-events: none;
+                        z-index: 3;
+                        animation: vanish 1.5s ease-out forwards;
+                        filter: drop-shadow(0 0 20px rgba(255,102,0,1));
+                    `;
+            eyes.textContent = '👁️';
+            ghostShowcase.appendChild(eyes);
+            setTimeout(() => eyes.remove(), 1500);
+        }
+
+        const vanishStyle = document.createElement('style');
+        vanishStyle.textContent = `
+                    @keyframes vanish {
+                        0% { opacity: 1; transform: scale(1); }
+                        100% { opacity: 0; transform: scale(3); }
+                    }
+                `;
+        document.head.appendChild(vanishStyle);
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2800);
+        }
+
+        document.getElementById('ghostFigure').addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            for (let i = 0; i < 18; i++) {
+                spawnEcto(
+                    cx + (Math.random() - 0.5) * 180,
+                    cy + (Math.random() - 0.5) * 220,
+                    Math.random() * 7 + 3
+                );
+            }
+            const ghostQuotes = [
+                '👻 ...BOO!',
+                '💀 A morte é apenas o começo.',
+                '🖤 Eu sou o medo encarnado.',
+                '🌑 As sombras me obedecem.',
+                '🧟 Zs\'Skayr nunca será aprisionado!',
+            ];
+            showToast(ghostQuotes[Math.floor(Math.random() * ghostQuotes.length)]);
+        });
+
+        function spawnEcto(x, y, size) {
+            const particle = document.createElement('div');
+            particle.className = 'cursor-ecto';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            const ghosts = ['💜', '👻', '🟣', '☠️', '🦇', '🕷️', '💀'];
+            particle.textContent = ghosts[Math.floor(Math.random() * ghosts.length)];
+            particle.style.fontSize = size + 'px';
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 800);
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.75) {
+                spawnEcto(e.clientX, e.clientY, Math.random() * 5 + 2);
+            }
+        });
+
+        updateFearUI();
+        showToast('👻 FANTASMÁTICO DESPERTOU... SINTA O MEDO!');
+    </script>
+</body>
+</html>
